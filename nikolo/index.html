@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>სპეციალურად შენთვის ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f7ff; /* ნაზი ცისფერი ფონი, მის თვალებს რომ მოუხდეს */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* მთავარი კონტეინერი */
+        .page {
+            width: 100%;
+            max-width: 500px;
+            min-height: 550px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.1); 
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+            border: 2px solid #e0f2fe;
+        }
+
+        .active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1, h2 {
+            color: #0369a1; /* მუქი ცისფერი სათაურები */
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #475569;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* ღილაკების სტილი */
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: 2px solid #0284c7;
+            background: white;
+            color: #0284c7;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        button:hover {
+            background: #0284c7;
+            color: white;
+        }
+
+        /* მენიუს ბადე (Grid) - შეცვლილია 3 ელემენტისთვის */
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .menu-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 18px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-size: 35px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .menu-card:hover {
+            transform: scale(1.03);
+            background: #e0f2fe;
+            border-color: #bae6fd;
+        }
+
+        .menu-card span {
+            font-size: 16px;
+            color: #0369a1;
+            font-weight: 600;
+        }
+
+        /* უკან დაბრუნების ღილაკი */
+        .return-btn {
+            margin-top: auto;
+            background: #64748b;
+            color: white;
+            border: none;
+        }
+        .return-btn:hover {
+            background: #475569;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page active" id="page-welcome">
+        <div style="font-size: 50px; margin-bottom: 10px;">✨</div>
+        <h1>ჰეი, ცისფერთვალებავ! 👀💙</h1>
+        <p>ვიცი, რომ სამყაროში ყველაზე საყვარელი თვალები გაქვს... ჰოდა, ამ თვალებმა ახლა რაღაც უნდა ნახონ. გაინტერესებს?</p>
+        <div>
+            <button onclick="showPage('page-dashboard')">მაინტერესებს!  👁️✨</button>
+            <button onclick="alert('ეიი, ეგრე არ შეიძლება! ცადე კიდევ ერთხელ 😜')">არაო? არ მჯერა ❌</button>
+        </div>
+    </div>
+
+    <div class="page" id="page-dashboard">
+        <h2>ვირტუალური საჩუქრები 💙</h2>
+        <p>რადგან ამ გვერდზე შემოხვედი, ეს სამივე შენ გეკუთვნის:</p>
+        
+        <div class="menu-grid">
+            <div class="menu-card" onclick="showPage('page-flowers')">🦋 <span>ყვავილები</span></div>
+            <div class="menu-card" onclick="showPage('page-music')">🎵 <span>მელოდია</span></div>
+            <div class="menu-card" onclick="showPage('page-letter')">📝 <span>შეტყობინება</span></div>
+        </div>
+    </div>
+
+    <div class="page" id="page-flowers">
+        <div style="font-size: 60px; margin-bottom: 15px;">💎</div>
+        <h2>ცისფერი ჰორტენზიები 🔮</h2>
+        <p>ამბობენ, ლურჯი და ცისფერი ყვავილები განსაკუთრებულ სიმშვიდესა და გულწრფელობას გამოხატავსო. ზუსტად შენს თვალებს უხდება, ამიტომ ეს ვირტუალური თაიგული სულ შენთან იქნება, არასდროს დაჭკნება!</p>
+        <button class="return-btn" onclick="showPage('page-dashboard')">უკან დაბრუნება ↩️</button>
+    </div>
+
+    <div class="page" id="page-music">
+        <h2>სიმღერა, რომელიც ყველაფერს ამბობს... 🎵</h2>
+        <p>ჩართე და მოუსმინე ✨</p>
+        
+        <div style="width:100%; border-radius:12px; overflow:hidden; margin-bottom:15px;">
+            <iframe width="100%" height="200" src="https://www.youtube-nocookie.com/embed/SplndQ26f7A" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        
+        <p style="font-size: 13px; color: #78889b;">თუ ვიდეო არ ირთვება, <a href="https://youtu.be/SplndQ26f7A" target="_blank" style="color: #0284c7; font-weight: bold; text-decoration: underline;">დააჭირე აქ</a> და გახსენი პირდაპირ YouTube-ში 💙</p>
+        
+        <button class="return-btn" onclick="showPage('page-dashboard')">უკან დაბრუნება ↩️</button>
+    </div>
+
+    <div class="page" id="page-letter">
+        <h2>პატარა აღიარება 📝</h2>
+        <p style="text-align: justify; background: #f0fdf4; padding: 15px; border-radius: 10px; border-left: 3px solid #0284c7; color: #334155;">
+            "ნიაკო  უბრალოდ მინდოდა რაღაც სხვანაირი, მხოლოდ შენთვის გამეკეთბინა,რომელიც დღეს მინიმუმ გაგილამაზებდა  ჰოდა, იმედია გამომივიდა.
+            და ხო მალე შევძლებ შენს თმებზე შეხებასსსოოო 😉
+მიხარია, რომ გამოჩნდი.😉"
+        </p>
+        <button class="return-btn" onclick="showPage('page-dashboard')">უკან დაბრუნება ↩️</button>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
